@@ -21,6 +21,10 @@ One page per file of the project.
 
 - [dependabot.yml](.github/dependabot.yml.md): Asks Dependabot for weekly updates of npm packages and GitHub Actions.
 
+## .github/workflows
+
+- [ci.yml](.github/workflows/ci.yml.md): Continuous integration: installs, builds and tests on pushes to main and on pull requests.
+
 ## docs
 
 - [architecture.md](docs/architecture.md.md): A static single-page app in TypeScript, without a framework or a server, built with Vite.

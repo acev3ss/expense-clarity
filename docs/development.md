@@ -16,7 +16,7 @@
 | `npm run preview` | Serve the production build |
 | `npm test` | Run the tests |
 
-There is no linter or formatter configured.
+There is no linter or formatter configured. GitHub Actions runs `npm ci`, `npm run build` and `npm test` on pushes to `main` and on pull requests.
 
 ## Contributing a change
 
