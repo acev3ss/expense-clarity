@@ -23,10 +23,18 @@ Goal: a first usable version to record personal expenses and see a summary of ea
 - X4 Native mobile app
 
 ## Stack and commands
-- TypeScript, Vite and Vitest on the current Node.js LTS; no commands are defined yet
+- TypeScript, Vite and Vitest on Node.js
+- Install: `npm install`
+- Run: `npm run dev`
+- Build and type check: `npm run build`
+- Test: `npm test`
 
 ## Structure
-- `docs/`: project plan and version definitions
+- `src/model/`: pure rules and data types
+- `src/storage/`: browser storage
+- `src/ui/`: interface panels
+- `tests/`: tests, mirroring `src/`
+- `docs/`: documentation, project plan and version definitions
 
 ## Rules
 - No server: the app runs entirely in the browser.
