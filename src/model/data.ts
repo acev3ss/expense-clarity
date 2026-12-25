@@ -7,11 +7,14 @@ export const emptyData = (): Data => ({ expenses: [], categories: [...DEFAULT_CA
 export const isDefaultCategory = (name: string) => DEFAULT_CATEGORIES.includes(name);
 
 export function saveExpenses(data: Data, expenses: Expense[]): Data {
-  const byId = new Map([...data.expenses, ...expenses].map((expense) => [expense.id, expense]));
-  return expenses.reduce((result, expense) => addCategory(result, expense.category), {
-    ...data,
-    expenses: [...byId.values()],
-  });
+  const byId = new Map(data.expenses.map((expense) => [expense.id, expense]));
+  let { categories } = data;
+  for (const expense of expenses) {
+    categories = addCategory({ ...data, categories }, expense.category).categories;
+    const category = categories.find((name) => name.toLowerCase() === expense.category.toLowerCase())!;
+    byId.set(expense.id, { ...expense, category });
+  }
+  return { categories, expenses: [...byId.values()] };
 }
 
 export const removeExpense = (data: Data, id: string): Data => ({
