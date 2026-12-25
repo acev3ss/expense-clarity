@@ -8,7 +8,7 @@ Open a GitHub issue with the steps to reproduce, what you expected and what happ
 
 ## Development setup
 
-The project will use TypeScript, Vite and Vitest on the current Node.js LTS. Commands will be listed here once the code exists.
+The project uses TypeScript, Vite and Vitest. Run `npm install`, then `npm run dev` to work and `npm run build` and `npm test` to check. See [docs/development.md](docs/development.md).
 
 ## Branches and commits
 

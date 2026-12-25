@@ -8,7 +8,7 @@ GastoClaro runs entirely in the browser. Expense data is never sent to an extern
 
 ## Features
 
-Planned for version 0.1.0:
+In version 0.1.0:
 
 - Add, edit and delete expenses with amount, date, category and note
 - Predefined and custom categories
@@ -18,15 +18,32 @@ Planned for version 0.1.0:
 
 ## Getting started
 
-The application code is not written yet, so there are no install or run commands. The project will use TypeScript, Vite and Vitest on the current Node.js LTS.
+You need Node.js and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+See [Getting started](docs/getting-started.md) and [Usage](docs/usage.md).
 
 ## Project structure
 
-- `docs/`: project plan and version definitions
+- `src/`: application code
+- `tests/`: automated tests
+- `docs/`: documentation, project plan and version definitions
+
+## Development
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Type check and production build |
+| `npm run preview` | Serve the production build |
+| `npm test` | Run the tests |
 
 ## Status
 
-Version 0.1.0 is defined and in development. Not included: user accounts, server and sync between devices, bank connections, income, budgets, multiple currencies and a native mobile app.
+Version 0.1.0. See the [changelog](CHANGELOG.md). Not included: user accounts, server and sync between devices, bank connections, income, budgets, multiple currencies and a native mobile app.
 
 ## Contributing
 
