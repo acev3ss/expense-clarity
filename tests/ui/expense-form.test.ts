@@ -47,6 +47,7 @@ describe('mountExpenseForm', () => {
     submit(form());
     expect(state.expenses).toEqual([]);
     expect(field('date').validationMessage).toContain('fecha válida');
+    field('date').value = '2027-01-02';
     field('date').dispatchEvent(new Event('input'));
     expect(field('date').validationMessage).toBe('');
     expect(field('date').max).toBe('9999-12-31');
