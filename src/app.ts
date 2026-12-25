@@ -14,6 +14,8 @@ import { mountSummary } from './ui/summary-view';
 
 /** Shown when the stored data cannot be used. */
 const DAMAGED_MESSAGE = 'Los datos guardados están dañados. Se ha apartado una copia antes de empezar de cero.';
+/** Shown when the browser does not let the data be read. */
+const READ_MESSAGE = 'No se han podido leer los datos de este navegador.';
 /** Shown when the browser refuses to store the data. */
 const SAVE_MESSAGE = 'No se han podido guardar los datos en este navegador.';
 
@@ -34,8 +36,12 @@ export function startApp(main: HTMLElement, month: HTMLInputElement, error: HTML
   /** Redraws every panel with fresh data and the chosen month. */
   const refresh = () => {
     month.value ||= currentMonth();
-    const data = read();
-    renderers.forEach((render) => render(data, month.value));
+    try {
+      const data = read();
+      renderers.forEach((render) => render(data, month.value));
+    } catch {
+      error.textContent = READ_MESSAGE;
+    }
   };
 
   /**

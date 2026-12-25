@@ -41,6 +41,17 @@ describe('mountExpenseForm', () => {
     expect(field('amount').validationMessage).toBe('');
   });
 
+  it('rejects a date it could not read back and clears the message on input', () => {
+    field('amount').value = '1';
+    field('date').value = '';
+    submit(form());
+    expect(state.expenses).toEqual([]);
+    expect(field('date').validationMessage).toContain('fecha válida');
+    field('date').dispatchEvent(new Event('input'));
+    expect(field('date').validationMessage).toBe('');
+    expect(field('date').max).toBe('9999-12-31');
+  });
+
   it('edits an existing expense', () => {
     state = data(expense());
     view.edit(expense());

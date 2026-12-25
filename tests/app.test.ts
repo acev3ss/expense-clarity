@@ -68,6 +68,13 @@ describe('startApp', () => {
     expect(error.textContent).toContain('No se han podido guardar');
   });
 
+  it('reports storage that cannot be read', () => {
+    vi.spyOn(localStorage, 'getItem').mockImplementationOnce(() => {
+      throw new Error('blocked');
+    });
+    expect(start().error.textContent).toContain('No se han podido leer');
+  });
+
   it('reports damaged data', () => {
     localStorage.setItem(STORAGE_KEY, '{');
     expect(start().error.textContent).toContain('dañados');

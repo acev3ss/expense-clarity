@@ -4,7 +4,7 @@
  */
 
 import { saveExpenses } from '../model/data';
-import { today } from '../model/dates';
+import { isDate, today } from '../model/dates';
 import { amountText, parseAmount } from '../model/money';
 import type { Change, Data, Expense } from '../model/types';
 import { button, el, section } from './dom';
@@ -21,7 +21,7 @@ const ADD_LABEL = 'Añadir gasto';
  */
 export function mountExpenseForm(root: HTMLElement, change: Change) {
   const amount = el('input', { name: 'amount', inputMode: 'decimal', required: true, autocomplete: 'off' });
-  const date = el('input', { type: 'date', name: 'date', required: true, value: today() });
+  const date = el('input', { type: 'date', name: 'date', required: true, max: '9999-12-31', value: today() });
   const category = el('select', { name: 'category' });
   const note = el('input', { name: 'note', maxLength: 200, autocomplete: 'off' });
   const submit = el('button', { type: 'submit' }, ADD_LABEL);
@@ -48,12 +48,19 @@ export function mountExpenseForm(root: HTMLElement, change: Change) {
   }
 
   amount.addEventListener('input', () => amount.setCustomValidity(''));
+  date.addEventListener('input', () => date.setCustomValidity(''));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const cents = parseAmount(amount.value);
     if (cents === null) {
       amount.setCustomValidity('Escribe un importe mayor que cero, como 12,50.');
       amount.reportValidity();
+      return;
+    }
+    // An unreadable date would make the whole stored data look damaged.
+    if (!isDate(date.value)) {
+      date.setCustomValidity('Escribe una fecha válida, con un año de cuatro cifras.');
+      date.reportValidity();
       return;
     }
     const expense: Expense = {
