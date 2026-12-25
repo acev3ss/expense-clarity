@@ -59,3 +59,8 @@ td {
 #error {
   color: #c62828;
 }
+
+meter {
+  width: 100%;
+  min-width: 6rem;
+}

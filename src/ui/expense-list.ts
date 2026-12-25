@@ -1,5 +1,6 @@
 import { removeExpense } from '../model/data';
 import { formatAmount } from '../model/money';
+import { monthExpenses } from '../model/summary';
 import type { Change, Data, Expense } from '../model/types';
 import { el } from './dom';
 
@@ -27,9 +28,7 @@ export function mountExpenseList(root: HTMLElement, change: Change, edit: (expen
   };
 
   return (data: Data, month: string) => {
-    const expenses = data.expenses
-      .filter((expense) => expense.date.startsWith(month))
-      .sort((a, b) => b.date.localeCompare(a.date));
+    const expenses = monthExpenses(data.expenses, month).sort((a, b) => b.date.localeCompare(a.date));
     const head = ['Fecha', 'Categoría', 'Nota', 'Importe', 'Acciones'].map((text) => el('th', { scope: 'col' }, text));
     content.replaceChildren(
       expenses.length

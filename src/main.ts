@@ -4,6 +4,7 @@ import type { Change, Data } from './model/types';
 import { load, save, STORAGE_KEY } from './storage/repository';
 import { mountExpenseForm } from './ui/expense-form';
 import { mountExpenseList } from './ui/expense-list';
+import { mountSummary } from './ui/summary-view';
 import { mountCategoryPanel } from './ui/category-panel';
 
 const main = document.querySelector('main')!;
@@ -27,7 +28,7 @@ const change: Change = (update) => {
 };
 
 const form = mountExpenseForm(main, change);
-renderers.push(form.render, mountExpenseList(main, change, form.edit));
+renderers.push(form.render, mountSummary(main), mountExpenseList(main, change, form.edit));
 
 renderers.push(mountCategoryPanel(main, change));
 
