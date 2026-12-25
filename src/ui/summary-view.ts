@@ -1,11 +1,11 @@
 import { formatAmount } from '../model/money';
 import { monthExpenses, summarize } from '../model/summary';
 import type { Data } from '../model/types';
-import { el } from './dom';
+import { el, section } from './dom';
 
 export function mountSummary(root: HTMLElement) {
   const content = el('div');
-  root.append(el('section', {}, el('h2', {}, 'Resumen del mes'), content));
+  section(root, 'Resumen del mes', content);
 
   return (data: Data, month: string) => {
     const { total, categories } = summarize(monthExpenses(data.expenses, month));

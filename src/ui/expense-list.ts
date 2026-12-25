@@ -2,20 +2,22 @@ import { removeExpense } from '../model/data';
 import { formatAmount } from '../model/money';
 import { monthExpenses } from '../model/summary';
 import type { Change, Data, Expense } from '../model/types';
-import { el } from './dom';
+import { button, el, section } from './dom';
 
 export function mountExpenseList(root: HTMLElement, change: Change, edit: (expense: Expense) => void) {
   const content = el('div');
-  root.append(el('section', {}, el('h2', {}, 'Gastos del mes'), content));
+  section(root, 'Gastos del mes', content);
 
   const row = (expense: Expense) => {
     const label = `${expense.category}, ${formatAmount(expense.cents)}, ${expense.date}`;
-    const editButton = el('button', { type: 'button', ariaLabel: `Editar ${label}` }, 'Editar');
-    const deleteButton = el('button', { type: 'button', ariaLabel: `Borrar ${label}` }, 'Borrar');
-    editButton.addEventListener('click', () => edit(expense));
-    deleteButton.addEventListener('click', () => {
-      if (confirm(`¿Borrar el gasto ${label}?`)) change((data) => removeExpense(data, expense.id));
-    });
+    const editButton = button('Editar', () => edit(expense), { ariaLabel: `Editar ${label}` });
+    const deleteButton = button(
+      'Borrar',
+      () => {
+        if (confirm(`¿Borrar el gasto ${label}?`)) change((data) => removeExpense(data, expense.id));
+      },
+      { ariaLabel: `Borrar ${label}` },
+    );
     return el(
       'tr',
       {},

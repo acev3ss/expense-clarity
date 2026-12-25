@@ -1,12 +1,12 @@
 import { addCategory, isDefaultCategory, removeCategory } from '../model/data';
 import type { Change, Data } from '../model/types';
-import { el } from './dom';
+import { button, el, section } from './dom';
 
 export function mountCategoryPanel(root: HTMLElement, change: Change) {
   const name = el('input', { name: 'category-name', required: true, maxLength: 40 });
   const form = el('form', {}, el('label', {}, 'Nueva categoría', name), el('button', { type: 'submit' }, 'Añadir categoría'));
   const list = el('ul');
-  root.append(el('section', {}, el('h2', {}, 'Categorías'), form, list));
+  section(root, 'Categorías', form, list);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -20,9 +20,8 @@ export function mountCategoryPanel(root: HTMLElement, change: Change) {
       ...data.categories.map((category) => {
         const item = el('li', {}, category);
         if (!isDefaultCategory(category) && !used.has(category)) {
-          const remove = el('button', { type: 'button', ariaLabel: `Borrar la categoría ${category}` }, 'Borrar');
-          remove.addEventListener('click', () => change((current) => removeCategory(current, category)));
-          item.append(' ', remove);
+          const remove = () => change((current) => removeCategory(current, category));
+          item.append(' ', button('Borrar', remove, { ariaLabel: `Borrar la categoría ${category}` }));
         }
         return item;
       }),

@@ -2,15 +2,17 @@ import { saveExpenses } from '../model/data';
 import { today } from '../model/dates';
 import { amountText, parseAmount } from '../model/money';
 import type { Change, Data, Expense } from '../model/types';
-import { el } from './dom';
+import { button, el, section } from './dom';
+
+const ADD_LABEL = 'Añadir gasto';
 
 export function mountExpenseForm(root: HTMLElement, change: Change) {
   const amount = el('input', { name: 'amount', inputMode: 'decimal', required: true, autocomplete: 'off' });
   const date = el('input', { type: 'date', name: 'date', required: true, value: today() });
   const category = el('select', { name: 'category' });
   const note = el('input', { name: 'note', maxLength: 200, autocomplete: 'off' });
-  const submit = el('button', { type: 'submit' }, 'Añadir gasto');
-  const cancel = el('button', { type: 'button', hidden: true }, 'Cancelar');
+  const submit = el('button', { type: 'submit' }, ADD_LABEL);
+  const cancel = button('Cancelar', () => finish(), { hidden: true });
   const form = el(
     'form',
     {},
@@ -23,16 +25,15 @@ export function mountExpenseForm(root: HTMLElement, change: Change) {
   );
   let editing: string | null = null;
 
-  const finish = () => {
+  function finish() {
     editing = null;
     amount.value = note.value = '';
-    submit.textContent = 'Añadir gasto';
+    submit.textContent = ADD_LABEL;
     cancel.hidden = true;
     amount.focus();
-  };
+  }
 
   amount.addEventListener('input', () => amount.setCustomValidity(''));
-  cancel.addEventListener('click', finish);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const cents = parseAmount(amount.value);
@@ -51,7 +52,7 @@ export function mountExpenseForm(root: HTMLElement, change: Change) {
     change((data) => saveExpenses(data, [expense]));
     finish();
   });
-  root.append(el('section', {}, el('h2', {}, 'Gasto'), form));
+  section(root, 'Gasto', form);
 
   return {
     render(data: Data) {
