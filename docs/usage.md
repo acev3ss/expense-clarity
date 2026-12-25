@@ -36,6 +36,8 @@ id;fecha;importe;categoria;nota
 
 **Importar CSV** reads a file in the same format. Expenses with a known `id` replace the stored ones, the rest are added, and rows with an empty `id` get a new one. If any row is invalid, nothing is imported.
 
+A text that starts with `=`, `+`, `-` or `@` is written with a leading apostrophe, so spreadsheets do not run it as a formula. Importing removes it.
+
 Custom categories without expenses are not part of the file.
 
 ## Where the data lives
