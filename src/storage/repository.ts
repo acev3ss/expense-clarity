@@ -1,16 +1,25 @@
 import { emptyData } from '../model/data';
 import type { Data } from '../model/types';
+import { isData } from '../model/validate';
 
 export const STORAGE_KEY = 'gastoclaro';
+export const DAMAGED_KEY = `${STORAGE_KEY}-damaged`;
 
-export function load(storage: Storage = localStorage): Data {
+function parse(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function load(storage: Storage = localStorage, onDamaged: () => void = () => {}): Data {
   const raw = storage.getItem(STORAGE_KEY);
   if (raw === null) return emptyData();
-  try {
-    const data = JSON.parse(raw) as Data;
-    if (Array.isArray(data.expenses) && Array.isArray(data.categories)) return data;
-  } catch {}
-  storage.setItem(`${STORAGE_KEY}-damaged`, raw);
+  const data = parse(raw);
+  if (isData(data)) return data;
+  storage.setItem(DAMAGED_KEY, raw);
+  onDamaged();
   return emptyData();
 }
 
