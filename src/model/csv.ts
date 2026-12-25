@@ -10,8 +10,15 @@ import type { Expense } from './types';
 /** Required first line of the file. */
 const HEADER = 'id;fecha;importe;categoria;nota';
 
-/** Quotes a field that holds a separator, a quote or a line break. */
-const quote = (field: string) => (/[;"\r\n]/.test(field) ? `"${field.replaceAll('"', '""')}"` : field);
+// Spreadsheets run a cell that starts with one of these as a formula. An apostrophe disables it.
+const NEEDS_ESCAPE = /^'*[=+\-@\t\r]/;
+const ESCAPED = /^'(?='*[=+\-@\t\r])/;
+
+/** Disables formulas and quotes a field that holds a separator, a quote or a line break. */
+const quote = (field: string) => {
+  const safe = NEEDS_ESCAPE.test(field) ? `'${field}` : field;
+  return /[;"\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+};
 
 /**
  * Writes expenses as CSV.
@@ -51,7 +58,7 @@ export function fromCsv(text: string): Expense[] {
   if (header?.join(';') !== HEADER) throw new Error(`La primera línea debe ser "${HEADER}".`);
   const ids = new Set<string>();
   return rows.map((row, index) => {
-    const [id, date, amount, category, note = ''] = row;
+    const [id, date, amount, category, note = ''] = row.map((field) => field.replace(ESCAPED, ''));
     const cents = parseAmount(amount ?? '');
     const key = id || crypto.randomUUID();
     if (row.length !== 5 || cents === null || !isDate(date) || !category.trim() || ids.has(key)) {

@@ -12,6 +12,13 @@ const header = 'id;fecha;importe;categoria;nota';
 describe('toCsv', () => {
   it('writes a header and one row per expense', () =>
     expect(toCsv([expense()])).toBe(`${header}\r\na;2027-01-15;12,50;Ocio;cine\r\n`));
+  it('disables spreadsheet formulas and still recovers the original text', () => {
+    const list = ['=1+1', '+a', '-b', '@c', "'=d", "'e"].map((note, index) => expense({ id: `${index}`, note }));
+    const text = toCsv(list);
+    expect(text).toContain(";'=1+1\r\n");
+    expect(text).not.toMatch(/;[=+\-@]/);
+    expect(fromCsv(text)).toEqual(list);
+  });
   it('writes only the header without expenses', () => expect(toCsv([])).toBe(`${header}\r\n`));
 });
 
