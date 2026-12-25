@@ -43,7 +43,7 @@ See [Getting started](docs/getting-started.md) and [Usage](docs/usage.md).
 
 ## Status
 
-Version 0.1.0 is built and not released yet. See the [changelog](CHANGELOG.md). Not included: user accounts, server and sync between devices, bank connections, income, budgets, multiple currencies and a native mobile app.
+Version 0.1.0. See the [changelog](CHANGELOG.md). Not included: user accounts, server and sync between devices, bank connections, income, budgets, multiple currencies and a native mobile app.
 
 ## Contributing
 
