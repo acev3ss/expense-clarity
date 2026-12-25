@@ -6,7 +6,7 @@
 |---|---|
 | Type | test |
 | Language | TypeScript |
-| Lines | 75 |
+| Lines | 82 |
 
 ## Purpose
 
@@ -21,6 +21,7 @@ Tests of the app as a whole.
 | `shows another month when chosen and recovers from an empty one` | test | Checks that it shows another month when chosen and recovers from an empty one |
 | `refreshes when another tab changes the data` | test | Checks that it refreshes when another tab changes the data |
 | `reports a failed save` | test | Checks that it reports a failed save |
+| `reports storage that cannot be read` | test | Checks that it reports storage that cannot be read |
 | `reports damaged data` | test | Checks that it reports damaged data |
 
 ## Dependencies

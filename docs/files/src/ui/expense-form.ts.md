@@ -6,7 +6,7 @@
 |---|---|
 | Type | source |
 | Language | TypeScript |
-| Lines | 90 |
+| Lines | 97 |
 
 ## Purpose
 
