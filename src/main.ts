@@ -4,6 +4,7 @@ import type { Change, Data } from './model/types';
 import { load, save, STORAGE_KEY } from './storage/repository';
 import { mountExpenseForm } from './ui/expense-form';
 import { mountExpenseList } from './ui/expense-list';
+import { mountCategoryPanel } from './ui/category-panel';
 
 const main = document.querySelector('main')!;
 const month = document.querySelector<HTMLInputElement>('#month')!;
@@ -27,6 +28,8 @@ const change: Change = (update) => {
 
 const form = mountExpenseForm(main, change);
 renderers.push(form.render, mountExpenseList(main, change, form.edit));
+
+renderers.push(mountCategoryPanel(main, change));
 
 month.value = today().slice(0, 7);
 month.addEventListener('change', refresh);
