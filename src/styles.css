@@ -1,3 +1,8 @@
+/**
+ * Global styles of the app, following the light or dark preference of the system.
+ * @module
+ */
+
 :root {
   color-scheme: light dark;
   font-family: system-ui, sans-serif;

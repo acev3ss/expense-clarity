@@ -1,11 +1,24 @@
+/**
+ * Form to add and edit expenses.
+ * @module
+ */
+
 import { saveExpenses } from '../model/data';
 import { today } from '../model/dates';
 import { amountText, parseAmount } from '../model/money';
 import type { Change, Data, Expense } from '../model/types';
 import { button, el, section } from './dom';
 
+/** Label of the submit button when not editing. */
 const ADD_LABEL = 'Añadir gasto';
 
+/**
+ * Mounts the expense form.
+ *
+ * @param root - Parent element.
+ * @param change - Saves the added or edited expense.
+ * @returns `render` to refresh the categories and `edit` to load an expense.
+ */
 export function mountExpenseForm(root: HTMLElement, change: Change) {
   const amount = el('input', { name: 'amount', inputMode: 'decimal', required: true, autocomplete: 'off' });
   const date = el('input', { type: 'date', name: 'date', required: true, value: today() });
@@ -25,6 +38,7 @@ export function mountExpenseForm(root: HTMLElement, change: Change) {
   );
   let editing: string | null = null;
 
+  /** Leaves edit mode and clears amount and note; date and category stay. */
   function finish() {
     editing = null;
     amount.value = note.value = '';
@@ -55,11 +69,13 @@ export function mountExpenseForm(root: HTMLElement, change: Change) {
   section(root, 'Gasto', form);
 
   return {
+    /** Lists the categories, keeping the selected one. */
     render(data: Data) {
       const selected = category.value;
       category.replaceChildren(...data.categories.map((name) => el('option', {}, name)));
       if (data.categories.includes(selected)) category.value = selected;
     },
+    /** Fills the form with an expense to change it. */
     edit(expense: Expense) {
       editing = expense.id;
       amount.value = amountText(expense.cents);

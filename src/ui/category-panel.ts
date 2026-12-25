@@ -1,7 +1,19 @@
+/**
+ * List of categories with creation and removal.
+ * @module
+ */
+
 import { addCategory, isDefaultCategory, removeCategory } from '../model/data';
 import type { Change, Data } from '../model/types';
 import { button, el, section } from './dom';
 
+/**
+ * Mounts the category panel. Only unused custom categories can be removed.
+ *
+ * @param root - Parent element.
+ * @param change - Saves additions and removals.
+ * @returns A function that draws the categories.
+ */
 export function mountCategoryPanel(root: HTMLElement, change: Change) {
   const name = el('input', { name: 'category-name', required: true, maxLength: 40 });
   const form = el('form', {}, el('label', {}, 'Nueva categoría', name), el('button', { type: 'submit' }, 'Añadir categoría'));

@@ -1,13 +1,27 @@
+/**
+ * Table with the expenses of the chosen month.
+ * @module
+ */
+
 import { removeExpense } from '../model/data';
 import { formatAmount } from '../model/money';
 import { monthExpenses } from '../model/summary';
 import type { Change, Data, Expense } from '../model/types';
 import { button, el, section } from './dom';
 
+/**
+ * Mounts the expense table.
+ *
+ * @param root - Parent element.
+ * @param change - Saves a deletion.
+ * @param edit - Called with the expense to edit.
+ * @returns A function that draws the month, newest first.
+ */
 export function mountExpenseList(root: HTMLElement, change: Change, edit: (expense: Expense) => void) {
   const content = el('div');
   section(root, 'Gastos del mes', content);
 
+  /** Builds the row of one expense with its actions. */
   const row = (expense: Expense) => {
     const label = `${expense.category}, ${formatAmount(expense.cents)}, ${expense.date}`;
     const editButton = button('Editar', () => edit(expense), { ariaLabel: `Editar ${label}` });

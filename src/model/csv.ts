@@ -1,16 +1,34 @@
+/**
+ * CSV backup format: semicolons and decimal commas, as Spanish spreadsheets expect.
+ * @module
+ */
+
 import { isDate } from './dates';
 import { amountText, parseAmount } from './money';
 import type { Expense } from './types';
 
+/** Required first line of the file. */
 const HEADER = 'id;fecha;importe;categoria;nota';
 
+/** Quotes a field that holds a separator, a quote or a line break. */
 const quote = (field: string) => (/[;"\r\n]/.test(field) ? `"${field.replaceAll('"', '""')}"` : field);
 
+/**
+ * Writes expenses as CSV.
+ *
+ * @param expenses - Expenses to write.
+ * @returns The file text, with a header line.
+ */
 export function toCsv(expenses: Expense[]): string {
   const rows = expenses.map((e) => [e.id, e.date, amountText(e.cents), e.category, e.note].map(quote).join(';'));
   return [HEADER, ...rows].join('\r\n') + '\r\n';
 }
 
+/**
+ * Splits CSV text into rows of fields, dropping blank rows.
+ *
+ * @param text - CSV text, possibly with quoted fields.
+ */
 function parseRows(text: string): string[][] {
   const rows: string[][] = [[]];
   for (const [, quoted, plain, end] of text.matchAll(/(?:"((?:[^"]|"")*)"|([^;\r\n]*))(;|\r?\n|$)/g)) {
@@ -20,6 +38,14 @@ function parseRows(text: string): string[][] {
   return rows.filter((row) => row.some((field) => field !== ''));
 }
 
+/**
+ * Reads expenses from CSV. The whole file is rejected if any row is wrong.
+ *
+ * @param text - File text, with or without byte order mark.
+ * @returns The expenses; rows without id get a new one.
+ * @throws Error with a Spanish message if the header or a row is not valid,
+ * or an id is repeated.
+ */
 export function fromCsv(text: string): Expense[] {
   const [header, ...rows] = parseRows(text.replace(/^\uFEFF/, ''));
   if (header?.join(';') !== HEADER) throw new Error(`La primera línea debe ser "${HEADER}".`);

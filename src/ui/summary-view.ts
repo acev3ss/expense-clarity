@@ -1,8 +1,19 @@
+/**
+ * Monthly total and share of each category, drawn with meter bars.
+ * @module
+ */
+
 import { formatAmount } from '../model/money';
 import { monthExpenses, summarize } from '../model/summary';
 import type { Data } from '../model/types';
 import { el, section } from './dom';
 
+/**
+ * Mounts the summary.
+ *
+ * @param root - Parent element.
+ * @returns A function that draws the summary of a month.
+ */
 export function mountSummary(root: HTMLElement) {
   const content = el('div');
   section(root, 'Resumen del mes', content);

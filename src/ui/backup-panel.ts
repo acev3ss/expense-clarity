@@ -1,3 +1,8 @@
+/**
+ * CSV export and import.
+ * @module
+ */
+
 import { fromCsv, toCsv } from '../model/csv';
 import { saveExpenses } from '../model/data';
 import { today } from '../model/dates';
@@ -5,6 +10,13 @@ import type { Change, Data } from '../model/types';
 import { button, el, section } from './dom';
 import { saveFile } from './download';
 
+/**
+ * Mounts the backup panel.
+ *
+ * @param root - Parent element.
+ * @param change - Saves imported expenses.
+ * @param read - Returns the data to export.
+ */
 export function mountBackupPanel(root: HTMLElement, change: Change, read: () => Data) {
   const download = button('Exportar CSV', () => saveFile(`gastoclaro-${today()}.csv`, toCsv(read().expenses)));
   const file = el('input', { type: 'file', accept: '.csv,text/csv' });
