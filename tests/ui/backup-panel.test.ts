@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of CSV export and import.
+ * @module
+ */
+
 import { describe, expect, it, vi } from 'vitest';
 import { toCsv } from '../../src/model/csv';
 import { mountBackupPanel } from '../../src/ui/backup-panel';
@@ -7,12 +12,14 @@ import { byText, data, expense, root } from '../helpers';
 
 vi.mock('../../src/ui/download', () => ({ saveFile: vi.fn() }));
 
+/** Mounts the panel over empty data, exporting one fixed expense. */
 const mount = () => {
   const context = { state: data() };
   mountBackupPanel(root(), (update) => (context.state = update(context.state)), () => data(expense()));
   return context;
 };
 
+/** Simulates choosing a file with that text, or none. */
 const choose = (text?: string) => {
   const input = document.querySelector<HTMLInputElement>('input[type=file]')!;
   const files = text === undefined ? [] : [new File([text], 'a.csv')];
@@ -20,6 +27,7 @@ const choose = (text?: string) => {
   input.dispatchEvent(new Event('change'));
 };
 
+/** Returns the status message of the panel. */
 const status = () => document.querySelector('[role=status]')!.textContent;
 
 describe('mountBackupPanel', () => {

@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of loading and saving.
+ * @module
+ */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyData } from '../../src/model/data';
 import { DAMAGED_KEY, load, save, STORAGE_KEY } from '../../src/storage/repository';

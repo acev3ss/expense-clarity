@@ -1,3 +1,8 @@
+/**
+ * Tests of the date helpers.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { isDate, today } from '../../src/model/dates';
 

@@ -1,10 +1,16 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the app as a whole.
+ * @module
+ */
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { startApp } from '../src/app';
 import { today } from '../src/model/dates';
 import { save, STORAGE_KEY } from '../src/storage/repository';
 import { data, expense, field, submit } from './helpers';
 
+/** Builds the page, starts the app and returns the month picker and error line. */
 const start = () => {
   document.body.innerHTML = '<input id="month" type="month"><p></p><main></main>';
   const month = document.querySelector<HTMLInputElement>('#month')!;
@@ -13,6 +19,7 @@ const start = () => {
   return { month, error };
 };
 
+/** Adds an expense of 5 euros through the form. */
 const add = () => {
   field('amount').value = '5';
   submit(document.querySelector('form')!);

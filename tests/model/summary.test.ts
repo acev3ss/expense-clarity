@@ -1,3 +1,8 @@
+/**
+ * Tests of monthly filtering and totals.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { monthExpenses, summarize } from '../../src/model/summary';
 import { expense } from '../helpers';

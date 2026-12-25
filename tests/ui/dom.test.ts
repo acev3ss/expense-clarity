@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the element helpers.
+ * @module
+ */
+
 import { describe, expect, it, vi } from 'vitest';
 import { button, el, section } from '../../src/ui/dom';
 import { root } from '../helpers';

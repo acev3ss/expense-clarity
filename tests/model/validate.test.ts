@@ -1,3 +1,8 @@
+/**
+ * Tests of the validation of stored data.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { isData } from '../../src/model/validate';
 import { data, expense } from '../helpers';

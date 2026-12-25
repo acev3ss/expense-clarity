@@ -1,3 +1,8 @@
+/**
+ * Tests of amount parsing and formatting.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { amountText, formatAmount, parseAmount } from '../../src/model/money';
 

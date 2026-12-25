@@ -1,3 +1,8 @@
+/**
+ * Tests of the data operations.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { addCategory, emptyData, isDefaultCategory, removeCategory, removeExpense, saveExpenses } from '../../src/model/data';
 import { data, expense } from '../helpers';

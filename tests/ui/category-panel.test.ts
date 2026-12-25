@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the category panel.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { mountCategoryPanel } from '../../src/ui/category-panel';
 import { byText, data, field, root, submit } from '../helpers';

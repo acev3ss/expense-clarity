@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the expense form.
+ * @module
+ */
+
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Data } from '../../src/model/types';
 import { mountExpenseForm } from '../../src/ui/expense-form';
@@ -6,6 +11,7 @@ import { byText, data, expense, field, root, submit } from '../helpers';
 
 let state: Data;
 let view: ReturnType<typeof mountExpenseForm>;
+/** Returns the form under test. */
 const form = () => document.querySelector('form')!;
 
 beforeEach(() => {

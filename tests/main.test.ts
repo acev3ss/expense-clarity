@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Test of the entry point.
+ * @module
+ */
+
 import { describe, expect, it, vi } from 'vitest';
 import { startApp } from '../src/app';
 

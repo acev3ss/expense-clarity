@@ -1,3 +1,8 @@
+/**
+ * Tests of CSV writing and reading.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { fromCsv, toCsv } from '../../src/model/csv';
 import { expense } from '../helpers';

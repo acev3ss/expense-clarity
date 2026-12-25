@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the file download.
+ * @module
+ */
+
 import { describe, expect, it, vi } from 'vitest';
 import { saveFile } from '../../src/ui/download';
 

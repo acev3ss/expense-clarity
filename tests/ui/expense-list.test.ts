@@ -1,9 +1,15 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the expense table.
+ * @module
+ */
+
 import { describe, expect, it, vi } from 'vitest';
 import type { Data } from '../../src/model/types';
 import { mountExpenseList } from '../../src/ui/expense-list';
 import { byText, data, expense, root } from '../helpers';
 
+/** Mounts the table for January 2027 and records changes and edit requests. */
 const mount = (initial: Data) => {
   const context = { state: initial, edit: vi.fn() };
   const render = mountExpenseList(root(), (update) => (context.state = update(context.state)), context.edit);

@@ -1,4 +1,9 @@
 // @vitest-environment happy-dom
+/**
+ * Tests of the monthly summary view.
+ * @module
+ */
+
 import { describe, expect, it } from 'vitest';
 import { mountSummary } from '../../src/ui/summary-view';
 import { data, expense, root } from '../helpers';
