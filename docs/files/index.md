@@ -5,11 +5,12 @@ One page per file of the project.
 ## Root
 
 - [.gitignore](.gitignore.md): Keeps dependencies, build output and coverage out of git.
+- [CHANGELOG.md](CHANGELOG.md.md): Changes of each version.
 - [CLAUDE.md](CLAUDE.md.md): Briefing for Claude Code: scope, rules and definition of done of the current version.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md.md): Contributor Covenant 2.1 code of conduct.
 - [CONTRIBUTING.md](CONTRIBUTING.md.md): Contributions are welcome: bug reports, suggestions and pull requests.
 - [LICENSE.md](LICENSE.md.md): MIT license of the project.
-- [README.md](README.md.md): A web app to record personal expenses and see where the money goes each month, fast and privately.
+- [README.md](README.md.md): Overview of the project and how to start.
 - [SECURITY.md](SECURITY.md.md): Security policy: supported versions and private reporting.
 - [index.html](index.html.md): Page shell with the title, month picker, error line and app container.
 - [package.json](package.json.md): npm manifest: name, version, scripts and development dependencies.
@@ -18,7 +19,7 @@ One page per file of the project.
 
 ## .github
 
-- [dependabot.yml](.github/dependabot.yml.md): Asks Dependabot for weekly updates of GitHub Actions.
+- [dependabot.yml](.github/dependabot.yml.md): Asks Dependabot for weekly updates of npm packages and GitHub Actions.
 
 ## docs
 

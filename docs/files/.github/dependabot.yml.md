@@ -1,27 +1,24 @@
 # .github/dependabot.yml
 
-> Asks Dependabot for weekly updates of GitHub Actions.
+> Asks Dependabot for weekly updates of npm packages and GitHub Actions.
 
 | Field | Value |
 |---|---|
 | Type | configuration |
 | Language | YAML |
-| Lines | 6 |
+| Lines | 10 |
 
 ## Purpose
 
-Asks Dependabot for weekly updates of GitHub Actions.
+Asks Dependabot for weekly updates of npm packages and GitHub Actions.
 
 ## Contents
 
 | Item | Kind | Description |
 |---|---|---|
-| `github-actions` | setting | Weekly version updates from the repository root |
+| `npm` | setting | Weekly package updates |
+| `github-actions` | setting | Weekly action updates |
 
 ## Usage
 
 Read by GitHub.
-
-## Notes
-
-npm packages are not covered yet.
